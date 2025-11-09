@@ -9,6 +9,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.15.4"
+    "@fontsource/inter": "^5.2.8",
+    "@tailwindcss/vite": "^4.1.17",
+    "astro": "^5.15.4",
+    "motion": "^12.23.24",
+    "tailwindcss": "^4.1.17"
   }
 }
