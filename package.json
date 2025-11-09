@@ -10,9 +10,17 @@
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
+    "@fontsource/montserrat": "^5.2.8",
+    "@fontsource/poppins": "^5.2.7",
+    "@fontsource/source-sans-3": "^5.2.9",
     "@tailwindcss/vite": "^4.1.17",
     "astro": "^5.15.4",
     "motion": "^12.23.24",
     "tailwindcss": "^4.1.17"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.19",
+    "remark-autolink-headings": "^7.0.1",
+    "remark-slug": "^7.0.1"
   }
 }

@@ -1,0 +1,38 @@
+---
+const {
+  title = "Home",
+  description = "Modern Astro site",
+  image = "/og-image.png",
+  url = "https://packetdegree.com",
+} = Astro.props;
+import "../styles/globals.css";
+---
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5647925310977368" crossorigin="anonymous"></script>
+  </head>
+  <body class="bg-neutral-950 text-white font-sans antialiased"">
+    <main class="min-h-screen">
+      <slot />
+    </main>
+    <footer class="mt-16 border-t border-neutral-800">
+      <div class="mx-auto max-w-6xl px-4 py-8 text-sm text-neutral-400 flex flex-col md:flex-row items-center justify-between gap-3">
+        <p>© {new Date().getFullYear()} PacketDegree. All rights reserved.</p>
+        <nav class="flex gap-4">
+          <a href="https://linkedin.com/in/your" target="_blank" rel="noopener" class="hover:underline">LinkedIn</a>
+          <a href="https://github.com/your" target="_blank" rel="noopener" class="hover:underline">GitHub</a>
+          <a href="/rss.xml" class="hover:underline">RSS</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

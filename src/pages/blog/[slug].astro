@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import AdUnit from "../../components/AdUnit.astro";
+
+/** REQUIRED for dynamic routes */
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await entry.render();   // content + headings
+const data = entry.data;                               // frontmatter
+
+const coverPath = data.cover
+  ? `/src/content/blog/${entry.slug}/${data.cover.replace('./','')}`
+  : undefined;
+---
+<BaseLayout
+  title={`${data.title} – PacketDegree`}
+  description={data.excerpt}
+  image={coverPath}
+>
+  <section class="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 py-10 grid lg:grid-cols-[260px,1fr] gap-10">
+
+    <!-- Sticky Table of Contents -->
+    <aside class="hidden lg:block">
+      <div class="sticky top-28 bg-neutral-900/60 backdrop-blur-md border border-neutral-800 rounded-xl p-4">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-neutral-400 mb-3">Table of Contents</h3>
+        <nav class="text-sm space-y-1">
+          {headings.filter(h => h.depth <= 3).map(h => (
+            <a
+              href={`#${h.slug}`}
+              class="block rounded-md px-2 py-1.5 hover:bg-neutral-800 border border-transparent hover:border-neutral-700 transition"
+            >
+              {h.text}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Article -->
+    <article
+      id="post-article"
+      class="
+        bg-white text-neutral-900 rounded-2xl shadow-lg
+        max-w-4xl mx-auto px-8 md:px-14 py-12
+        prose prose-neutral prose-lg md:prose-xl
+        prose-headings:font-semibold prose-headings:text-neutral-900
+        prose-h1:text-4xl prose-h2:text-3xl prose-h3:text-2xl
+        prose-p:my-4 prose-li:my-2 prose-ul:my-4 prose-ol:my-4
+        leading-relaxed tracking-wide
+      "
+    >
+      {coverPath && (
+        <img
+          src={coverPath}
+          alt={data.title}
+          class="w-full mb-10 rounded-lg shadow-md object-contain max-h-[380px] mx-auto"
+        />
+      )}
+
+      <header class="mb-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2 font-heading">{data.title}</h1>
+        <p class="text-sm text-neutral-500">{data.date.toISOString().slice(0,10)}</p>
+      </header>
+
+      <!-- Top ad -->
+      <div class="my-6">
+        <AdUnit adSlot="4658957007" />
+      </div>
+
+      <Content />
+
+      <!-- Bottom ad -->
+      <div class="my-10">
+        <AdUnit adSlot="2032793664" />
+      </div>
+
+      <!-- Mid-article ad after 3rd paragraph -->
+      <script is:inline>
+        const c = document.querySelector('#post-article');
+        const p = c?.querySelectorAll('p');
+        if (p && p.length > 4) {
+          const ad = document.createElement('div');
+          ad.innerHTML = `<ins class="adsbygoogle"
+              style="display:block"
+              data-ad-slot="8908644460"
+              data-ad-format="auto"
+              data-full-width-responsive="true"></ins>`;
+          p[3].insertAdjacentElement('afterend', ad);
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        }
+      </script>
+
+      <hr class="my-12 border-neutral-200" />
+      <div class="text-center text-sm text-neutral-500">
+        <p>© 2025 PacketDegree. All rights reserved.</p>
+      </div>
+    </article>
+  </section>
+</BaseLayout>

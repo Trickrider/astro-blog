@@ -1,16 +1,74 @@
 ---
-
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+const posts = (await getCollection('blog'))
+  .sort((a,b)=>b.data.date.getTime()-a.data.date.getTime())
+  .slice(0,3);
 ---
+<BaseLayout title="PacketDegree – Learn. Build. Share."
+  description="A fast Astro site with a clean UI, manual Markdown blog, and AdSense monetization.">
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/40 via-fuchsia-600/30 to-cyan-500/30 blur-3xl"></div>
+    <div class="relative mx-auto max-w-6xl px-4 py-24 text-center">
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">Build. Learn. Share.</h1>
+      <p class="mt-4 text-lg md:text-xl text-neutral-300 max-w-2xl mx-auto">
+        A modern, responsive site built with Astro + Tailwind. SEO-ready and easy to maintain.
+      </p>
+      <div class="mt-8 flex items-center justify-center gap-3 flex-wrap">
+        <a href="/blog/" class="rounded-2xl px-5 py-2.5 bg-white text-black hover:opacity-90">View Blogs</a>
+        <a href="#about" class="rounded-2xl px-5 py-2.5 border border-neutral-700 hover:border-neutral-500">About</a>
+        <a href="#contact" class="rounded-2xl px-5 py-2.5 border border-neutral-700 hover:border-neutral-500">Contact</a>
+      </div>
+    </div>
+  </section>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+  <!-- FEATURED POSTS -->
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <div class="flex items-end justify-between mb-6">
+      <h2 class="text-2xl md:text-3xl font-bold">Latest Posts</h2>
+      <a href="/blog/" class="text-sm text-neutral-300 underline hover:no-underline">See all</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {posts.map(({ slug, data }) => (
+        <a href={`/blog/${slug}/`} class="group rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 hover:border-neutral-700 transition">
+          {data.cover && <img src={`/src/content/blog/${slug}/${data.cover.replace('./','')}`} alt={data.title} class="h-44 w-full object-cover group-hover:opacity-90 transition" />}
+          <div class="p-5">
+            <h3 class="text-lg font-semibold group-hover:underline">{data.title}</h3>
+            <p class="text-sm text-neutral-400 mt-1">{data.date.toISOString().slice(0,10)}</p>
+            <p class="mt-3 text-neutral-300">{data.excerpt}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="mx-auto max-w-6xl px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold mb-4">About</h2>
+    <p class="text-neutral-300 max-w-3xl">
+      Clean UI. Fast pages. Manual Markdown workflow. Monetized with Google AdSense.
+    </p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="mx-auto max-w-6xl px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-bold mb-4">Contact</h2>
+    <p class="text-neutral-300">Reach out via LinkedIn or GitHub (links in footer).</p>
+  </section>
+
+  <!-- SEO JSON-LD -->
+  <script type="application/ld+json" is:inline>
+  {JSON.stringify({
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"PacketDegree",
+    "url":"https://packetdegree.com",
+    "potentialAction":{
+      "@type":"SearchAction",
+      "target":"https://packetdegree.com/?q={search_term_string}",
+      "query-input":"required name=search_term_string"
+    }
+  })}
+  </script>
+</BaseLayout>

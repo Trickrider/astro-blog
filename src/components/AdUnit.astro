@@ -1,0 +1,11 @@
+---
+const { adSlot = "", style = "display:block", format = "auto" } = Astro.props;
+---
+<ins class="adsbygoogle"
+  style={style}
+  data-ad-slot={adSlot}
+  data-ad-format={format}
+  data-full-width-responsive="true"></ins>
+<script is:inline>
+  (window.adsbygoogle = window.adsbygoogle || []).push({});
+</script>

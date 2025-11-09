@@ -1,0 +1,40 @@
+@import "@fontsource/source-sans-3/400.css";  /* Body regular */
+@import "@fontsource/source-sans-3/600.css";  /* Body semibold */
+@import "@fontsource/montserrat/600.css";     /* H2 weight */
+@import "@fontsource/montserrat/700.css";     /* H1 weight */
+@import "tailwindcss";
+
+/* Smoothing & font vars */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+:root{
+  --pg-heading:"Montserrat",ui-sans-serif,system-ui,sans-serif;
+  --pg-body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
+}
+
+/* NetAlly-like prose: comfy width, generous rhythm */
+.prose{
+  max-width: 72ch;
+  color:#2b2b2b;                 /* deep neutral */
+  font-size:1.06rem;             /* ~=17px */
+  line-height:1.85;
+}
+
+/* Headings — geometric, weighty, with bottom rule on h2 like docs pages */
+.prose h1,.prose h2,.prose h3{font-family:var(--pg-heading); letter-spacing:.005em; color:#333}
+.prose h1{font-weight:700; font-size:2.1rem; line-height:1.2; margin-bottom:.6rem}
+.prose h2{font-weight:600; font-size:1.65rem; line-height:1.35; margin-top:2.25rem; padding-bottom:.35rem; border-bottom:1px solid #e7e7e7}
+.prose h3{font-weight:600; font-size:1.25rem; line-height:1.4; margin-top:1.6rem}
+
+/* Paragraph & list spacing */
+.prose p{margin: .85rem 0}
+.prose ul,.prose ol{margin: 1rem 0 1.25rem 1.25rem}
+.prose li{margin: .35rem 0; line-height:1.85}
+.prose strong{font-weight:600}
+
+/* Links & code */
+.prose a{color:#1f2937; text-underline-offset:2px}
+.prose code{background:#f6f6f7; padding:.15rem .35rem; border-radius:.35rem}
+.prose pre{background:#1e1e1e; color:#e5e5e5; padding:1rem 1.1rem; border-radius:.75rem; overflow-x:auto; margin:1.25rem 0}
+
+/* Images centered with breathing room */
+.prose img{display:block; margin:1.25rem auto; border-radius:.75rem}
